@@ -3,9 +3,11 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:TraceIntel.UI.Views"
         xmlns:vms="clr-namespace:TraceIntel.UI.ViewModels"
-        Title="TRACE X - Advanced Security Intel Suite"
-        Height="850"
-        Width="1440"
+        Title="NETFEL - Network Intelligence Suite"
+        Height="700"
+        Width="1200"
+        MinHeight="500"
+        MinWidth="800"
         Background="{DynamicResource BackgroundBrush}"
         WindowStartupLocation="CenterScreen">
 
@@ -49,7 +51,7 @@
 
     <Grid Margin="0">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="250" />
+            <ColumnDefinition Width="220" MinWidth="60" MaxWidth="260" />
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
@@ -59,13 +61,16 @@
                 Background="{DynamicResource SurfaceBrush}"
                 BorderBrush="{DynamicResource BorderBrush}"
                 BorderThickness="1"
-                CornerRadius="20"
-                Padding="24"
-                Margin="18">
-            <Grid>
+                CornerRadius="12"
+                Padding="16"
+                Margin="10">
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          PanningMode="VerticalOnly">
+              <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
@@ -98,7 +103,7 @@
                 </StackPanel>
 
                 <!-- Page content -->
-                <ContentControl Grid.Row="1" Content="{Binding CurrentPageViewModel}" />
+                <ContentControl Grid.Row="1" Content="{Binding CurrentPageViewModel}" Margin="0,0,0,12" />
 
                 <!-- Keyboard shortcuts guide (toggled overlay) -->
                 <Border Grid.Row="2"
@@ -176,7 +181,8 @@
                         </WrapPanel>
                     </Grid>
                 </Border>
-            </Grid>
+              </Grid>
+            </ScrollViewer>
         </Border>
     </Grid>
 </Window>

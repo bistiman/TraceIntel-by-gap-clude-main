@@ -63,7 +63,7 @@ namespace TraceIntel.UI
 
         public ObservableCollection<string> ActivityLog { get; } = new()
         {
-            $"[{DateTime.Now:HH:mm:ss}] TRACE X Security Intel Suite initialized."
+            $"[{DateTime.Now:HH:mm:ss}] NETFEL Network Intelligence Suite initialized."
         };
 
         public ICommand NavigateCommand { get; }

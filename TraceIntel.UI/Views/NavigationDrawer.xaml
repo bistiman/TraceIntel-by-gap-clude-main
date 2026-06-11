@@ -60,7 +60,7 @@
   <Border Background="{DynamicResource SurfaceElevatedBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0" Padding="18" VerticalAlignment="Stretch">
     <StackPanel>
       <!-- Title header with a modern glow accent -->
-      <TextBlock Text="TRACE X" FontSize="26" FontWeight="Bold"
+      <TextBlock Text="NETFEL" FontSize="26" FontWeight="Bold"
                  Foreground="{DynamicResource PrimaryBrush}" Margin="8,10,0,32"/>
       
       <!-- Interactive Highlight Navigation Buttons -->
