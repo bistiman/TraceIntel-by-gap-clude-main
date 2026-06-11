@@ -1,0 +1,182 @@
+<Window x:Class="TraceIntel.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:TraceIntel.UI.Views"
+        xmlns:vms="clr-namespace:TraceIntel.UI.ViewModels"
+        Title="TRACE X - Advanced Security Intel Suite"
+        Height="850"
+        Width="1440"
+        Background="{DynamicResource BackgroundBrush}"
+        WindowStartupLocation="CenterScreen">
+
+    <!-- ============================================================ -->
+    <!-- GLOBAL SHORTCUTS — only navigation + F5  (view-specific      -->
+    <!-- shortcuts are in each UserControl's InputBindings)           -->
+    <!-- ============================================================ -->
+    <Window.InputBindings>
+        <!-- Navigation (Alt+1 through Alt+5) -->
+        <KeyBinding Key="D1" Modifiers="Alt" Command="{Binding NavigateCommand}" CommandParameter="Dashboard" />
+        <KeyBinding Key="D2" Modifiers="Alt" Command="{Binding NavigateCommand}" CommandParameter="Trace" />
+        <KeyBinding Key="D3" Modifiers="Alt" Command="{Binding NavigateCommand}" CommandParameter="Ping" />
+        <KeyBinding Key="D4" Modifiers="Alt" Command="{Binding NavigateCommand}" CommandParameter="DnsRecon" />
+        <KeyBinding Key="D5" Modifiers="Alt" Command="{Binding NavigateCommand}" CommandParameter="Settings" />
+
+        <!-- Dashboard refresh -->
+        <KeyBinding Key="F5" Command="{Binding Dashboard.RefreshCommand}" />
+
+        <!-- Help / Shortcuts guide (global) -->
+        <KeyBinding Key="F1" Command="{Binding ToggleShortcutsGuideCommand}" />
+    </Window.InputBindings>
+
+    <Window.Resources>
+        <!-- Map ViewModels to Views Programmatically using standard DataTemplates -->
+        <DataTemplate DataType="{x:Type vms:DashboardViewModel}">
+            <local:Dashboard />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vms:TraceViewModel}">
+            <local:TraceView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vms:DomainIntelViewModel}">
+            <local:DomainIntelView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vms:SettingsViewModel}">
+            <local:SettingsView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vms:PingViewModel}">
+            <local:PingView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid Margin="0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <local:NavigationDrawer Grid.Column="0" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" />
+
+        <Border Grid.Column="1"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="20"
+                Padding="24"
+                Margin="18">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <StackPanel Grid.Row="0" Margin="0,0,0,20">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{Binding CurrentPageTitle}" Style="{StaticResource SectionTitle}" />
+                            <TextBlock Text="{Binding CurrentPageSubtitle}" Style="{StaticResource SectionSubtitle}" />
+                        </StackPanel>
+                        <Border Grid.Column="1"
+                                Background="{DynamicResource SurfaceElevatedBrush}"
+                                BorderBrush="{DynamicResource BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="10,6"
+                                ToolTip="Press F1 for keyboard shortcuts">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="⌨" FontSize="14" Margin="0,0,6,0" />
+                                <TextBlock Text="F1 Help" FontSize="11"
+                                           Foreground="{DynamicResource MutedForegroundBrush}"
+                                           FontWeight="SemiBold" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+
+                <!-- Page content -->
+                <ContentControl Grid.Row="1" Content="{Binding CurrentPageViewModel}" />
+
+                <!-- Keyboard shortcuts guide (toggled overlay) -->
+                <Border Grid.Row="2"
+                        Background="{DynamicResource SurfaceElevatedBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="20"
+                        Margin="0,12,0,0"
+                        Visibility="{Binding IsShortcutsGuideVisible, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0"
+                                   Text="Keyboard Shortcuts"
+                                   FontSize="16" FontWeight="Bold"
+                                   Foreground="{DynamicResource PrimaryBrush}"
+                                   Margin="0,0,0,12" />
+
+                        <Button Grid.Row="0" Grid.Column="1"
+                                Content="✕"
+                                Width="28" Height="28"
+                                Padding="0"
+                                FontSize="14"
+                                VerticalAlignment="Top"
+                                Background="Transparent"
+                                Foreground="{DynamicResource MutedForegroundBrush}"
+                                Command="{Binding ToggleShortcutsGuideCommand}"
+                                Cursor="Hand" />
+
+                        <WrapPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2">
+                            <Border Style="{StaticResource ShortcutBadge}" Margin="0,0,8,8">
+                                <TextBlock><Run FontWeight="Bold">Alt+1..5</Run> Navigate pages</TextBlock>
+                            </Border>
+                            <Border Style="{StaticResource ShortcutBadge}" Margin="0,0,8,8">
+                                <TextBlock><Run FontWeight="Bold">Ctrl+Enter</Run> Start (Trace/DNS/Ping)</TextBlock>
+                            </Border>
+                            <Border Style="{StaticResource ShortcutBadge}" Margin="0,0,8,8">
+                                <TextBlock><Run FontWeight="Bold">Esc</Run> Stop / unfocus</TextBlock>
+                            </Border>
+                            <Border Style="{StaticResource ShortcutBadge}" Margin="0,0,8,8">
+                                <TextBlock><Run FontWeight="Bold">Ctrl+E</Run> Export</TextBlock>
+                            </Border>
+                            <Border Style="{StaticResource ShortcutBadge}" Margin="0,0,8,8">
+                                <TextBlock><Run FontWeight="Bold">Ctrl+F</Run> Search (Trace)</TextBlock>
+                            </Border>
+                            <Border Style="{StaticResource ShortcutBadge}" Margin="0,0,8,8">
+                                <TextBlock><Run FontWeight="Bold">Ctrl+D</Run> Focus target input</TextBlock>
+                            </Border>
+                            <Border Style="{StaticResource ShortcutBadge}" Margin="0,0,8,8">
+                                <TextBlock><Run FontWeight="Bold">Ctrl+L</Run> Clear results</TextBlock>
+                            </Border>
+                            <Border Style="{StaticResource ShortcutBadge}" Margin="0,0,8,8">
+                                <TextBlock><Run FontWeight="Bold">Ctrl+N</Run> NSLOOKUP (DNS)</TextBlock>
+                            </Border>
+                            <Border Style="{StaticResource ShortcutBadge}" Margin="0,0,8,8">
+                                <TextBlock><Run FontWeight="Bold">Ctrl+W</Run> WHOIS (DNS)</TextBlock>
+                            </Border>
+                            <Border Style="{StaticResource ShortcutBadge}" Margin="0,0,8,8">
+                                <TextBlock><Run FontWeight="Bold">Ctrl+S</Run> Save settings</TextBlock>
+                            </Border>
+                            <Border Style="{StaticResource ShortcutBadge}" Margin="0,0,8,8">
+                                <TextBlock><Run FontWeight="Bold">F5</Run> Refresh dashboard</TextBlock>
+                            </Border>
+                            <Border Style="{StaticResource ShortcutBadge}" Margin="0,0,8,8">
+                                <TextBlock><Run FontWeight="Bold">F1</Run> Toggle this guide</TextBlock>
+                            </Border>
+                        </WrapPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
